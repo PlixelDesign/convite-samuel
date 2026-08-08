@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Convite Especial - Fazendinha do Samuel 1 Aninho</title>
+  <meta name="description" content="Convite interativo 3D em diorama de papel cortado para a festa de 1 ano do Samuel na Fazendinha! Venha comemorar no dia 19/09/2026 às 17h.">
+  
+  <!-- Google Fonts: Fredoka, Patrick Hand, Sniglet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Patrick+Hand&family=Sniglet:wght@400;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Music Audio Element -->
+  <audio id="bgAudio" src="musica_fazendinha.mp3" loop preload="auto"></audio>
+
+  <!-- Discrete Music Toggle Badge -->
+  <button id="musicToggleBtn" class="music-badge-btn" aria-label="Alternar Música">🎵 Música</button>
+
+  <!-- Mobile Smartphone Container Wrapper (Formato Celular Perfecto, Max-Height 650px) -->
+  <main class="diorama-wrapper mobile-device-frame">
+    <!-- Green Gingham Pattern Craft Frame (Moldura Guingão Verde) -->
+    <div class="gingham-frame">
+      <div class="craft-paper-texture">
+
+        <!-- ========================================== -->
+        <!-- PÁGINA 1: CAPA FECHADA (COVER VIEW)        -->
+        <!-- ========================================== -->
+        <section id="coverView" class="diorama-card-page active-view" aria-label="Capa do Convite">
+          
+          <!-- 3D Diorama Picture Frame 1 (Plush Farm Animals) -->
+          <div class="diorama-picture-frame">
+            <img src="paper_farm_animals_1786164119078.jpg" alt="Animais de Pelúcia em Diorama 3D" class="diorama-img">
+            <div class="clouds-overlay">
+              <div class="cloud cloud-1">☁️</div>
+              <div class="cloud cloud-2">☁️</div>
+            </div>
+          </div>
+
+          <!-- Hanging Wooden Title Sign (Bloco Convite Especial Ampliado) -->
+          <div class="hanging-sign-container">
+            <div class="hanging-rope rope-left"></div>
+            <div class="hanging-rope rope-right"></div>
+            
+            <div class="wooden-sign main-title-sign">
+              <div class="sign-stitch"></div>
+              <span class="badge-tag">CONVITE ESPECIAL</span>
+              <h1 class="child-name">Samuel</h1>
+              <div class="age-banner">
+                <span>1 ANINHO</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Diorama Picture Frame 2 (Barn & Windmill Animated Video) -->
+          <div class="diorama-picture-frame animals-frame">
+            <video src="Animate_3D_papercraft_diorama_scene_202608081021.mp4" class="diorama-img diorama-video" autoplay loop muted playsinline></video>
+          </div>
+
+          <!-- Wooden Story Tag -->
+          <div class="story-tag-board">
+            <span class="heart-pulse">❤️</span> VOCÊ FAZ PARTE DESSA HISTÓRIA! <span class="heart-pulse">❤️</span>
+          </div>
+
+          <!-- Open Action Button -->
+          <div class="cover-action-area">
+            <button id="openInvitationBtn" class="wooden-btn open-btn pulse-animation">
+              <span class="hand-icon">👆</span>
+              <span class="btn-text">CLIQUE PARA ABRIR</span>
+              <span class="sparkle">✨</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- CARROSSEL INFINITO DAS PÁGINAS 2, 3 E 4    -->
+        <!-- ========================================== -->
+        <section id="carouselView" class="diorama-card-page hidden-view" aria-label="Detalhes do Convite">
+          
+          <!-- Navigation Top Bar -->
+          <div class="carousel-top-bar">
+            <button id="backToCoverBtn" class="small-wooden-btn back-cover-btn">
+              ❮ Voltar para Capa
+            </button>
+            <div class="ui-instruction-tag">
+              <span>👉 ARRASTE PARA O LADO 👈</span>
+            </div>
+          </div>
+
+          <!-- Infinite Navigation Arrows -->
+          <button id="prevSlideBtn" class="nav-arrow-btn prev-btn" aria-label="Painel Anterior">
+            <span class="arrow-symbol">❮</span>
+          </button>
+          
+          <button id="nextSlideBtn" class="nav-arrow-btn next-btn" aria-label="Próximo Painel">
+            <span class="arrow-symbol">❯</span>
+          </button>
+
+          <!-- Book Carousel Track -->
+          <div id="carouselTrack" class="carousel-track">
+
+            <!-- -------------------------------------- -->
+            <!-- PÁGINA 2 (Painel 1): Boas-Vindas       -->
+            <!-- -------------------------------------- -->
+            <article class="carousel-panel panel-1" data-panel-index="0">
+              <div class="panel-card-inner">
+                
+                <!-- Wooden Header Sign -->
+                <div class="wood-header-tag">
+                  <h2>Nosso pequeno fazendeiro está completando <span class="highlight-age">1 ANO!</span> 🚜</h2>
+                </div>
+
+                <!-- 3D Diorama Picture Frame -->
+                <div class="diorama-picture-frame panel-frame">
+                  <img src="paper_tractor_hay_1786165476240.jpg" alt="Trator Vermelho e Fardos de Feno 3D" class="diorama-img">
+                </div>
+
+                <!-- Stitched Paper Message Card -->
+                <div class="message-card-paper">
+                  <p class="story-message">
+                    E nada faria mais sentido do que comemorar com as pessoas que fazem parte da nossa história!
+                  </p>
+                  <p class="story-highlight">
+                    Contamos com você nessa festa especial! ❤️
+                  </p>
+                </div>
+
+                <div class="panel-action">
+                  <button class="small-wooden-btn confirm-quick-btn" onclick="app.scrollToPanel(1)">
+                    Ver Data e Local 📅 ➔
+                  </button>
+                </div>
+
+              </div>
+            </article>
+
+            <!-- -------------------------------------- -->
+            <!-- PÁGINA 3 (Painel 2): Data, Hora e Local -->
+            <!-- -------------------------------------- -->
+            <article class="carousel-panel panel-2" data-panel-index="1">
+              <div class="panel-card-inner">
+                
+                <!-- Wooden Header Sign -->
+                <div class="wood-header-tag">
+                  <h2>DIA DE FESTA NA FAZENDINHA DO <span class="highlight-name">Samuel</span></h2>
+                </div>
+
+                <!-- 3D Diorama Picture Frame -->
+                <div class="diorama-picture-frame panel-frame">
+                  <img src="paper_party_fence_1786165498453.jpg" alt="Cerca da Fazendinha com Flores Diorama 3D" class="diorama-img">
+                </div>
+
+                <!-- Information Cards Container -->
+                <div class="info-list-container">
+                  
+                  <!-- Date Card -->
+                  <div class="info-card-item date-card">
+                    <div class="info-icon">📅</div>
+                    <div class="info-content">
+                      <span class="info-label">DATA DA FESTA:</span>
+                      <strong class="info-value">19/09/2026 (SÁBADO)</strong>
+                      <button id="addToCalendarBtn" class="action-link-btn">🗓️ Salvar no Google Agenda</button>
+                    </div>
+                  </div>
+
+                  <!-- Time & Live Countdown Card -->
+                  <div class="info-card-item time-card">
+                    <div class="info-icon">⏰</div>
+                    <div class="info-content">
+                      <span class="info-label">HORÁRIO:</span>
+                      <strong class="info-value">17hrs</strong>
+                      
+                      <div class="countdown-widget">
+                        <span class="countdown-title">FALTAM APENAS:</span>
+                        <div class="countdown-timer" id="countdownTimer">
+                          <div class="time-block"><span id="cdDays">00</span><small>dias</small></div>
+                          <div class="time-separator">:</div>
+                          <div class="time-block"><span id="cdHours">00</span><small>hrs</small></div>
+                          <div class="time-separator">:</div>
+                          <div class="time-block"><span id="cdMins">00</span><small>min</small></div>
+                          <div class="time-separator">:</div>
+                          <div class="time-block"><span id="cdSecs">00</span><small>seg</small></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Location Card -->
+                  <div class="info-card-item location-card">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                      <span class="info-label">LOCAL DA FESTA:</span>
+                      <strong class="info-value location-name">Salão de festas Jacaré</strong>
+                      <address class="info-address">
+                        R. Refinaria Duque de Caxias, 84<br>
+                        Petrolândia, Contagem - MG
+                      </address>
+                      
+                      <div class="location-buttons-group">
+                        <a id="googleMapsBtn" href="https://maps.app.goo.gl/TzDHqBrnmTANgg187" target="_blank" rel="noopener noreferrer" class="map-btn gmaps-btn">
+                          MAPS
+                        </a>
+                        <a id="wazeBtn" href="https://waze.com/ul?ll=-19.9314262,-44.1125611&navigate=yes" target="_blank" rel="noopener noreferrer" class="map-btn waze-btn">
+                          WAZE
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </article>
+
+            <!-- -------------------------------------- -->
+            <!-- PÁGINA 4 (Painel 3): Presentes & RSVP  -->
+            <!-- -------------------------------------- -->
+            <article class="carousel-panel panel-3" data-panel-index="2">
+              <div class="panel-card-inner">
+                
+                <!-- Wooden Header Sign -->
+                <div class="wood-header-tag red-heart-tag">
+                  <h2>PARA PRESENTEAR ❤️</h2>
+                </div>
+
+                <!-- 3D Diorama Picture Frame -->
+                <div class="diorama-picture-frame panel-frame">
+                  <img src="paper_pig_gifts_1786165518196.jpg" alt="Porquinho Fofo e Presentes Diorama 3D" class="diorama-img">
+                </div>
+
+                <!-- Interactive Gift Checklist -->
+                <div class="gift-list">
+                  <label class="gift-item-checkbox">
+                    <input type="checkbox" name="gift" value="Brinquedos educativos">
+                    <span class="checkbox-custom"></span>
+                    <span class="gift-icon">🧩</span>
+                    <span class="gift-text">Brinquedos educativos</span>
+                  </label>
+
+                  <label class="gift-item-checkbox">
+                    <input type="checkbox" name="gift" value="Livros educativos e interativos">
+                    <span class="checkbox-custom"></span>
+                    <span class="gift-icon">📖</span>
+                    <span class="gift-text">Livros educativos e interativos</span>
+                  </label>
+
+                  <label class="gift-item-checkbox">
+                    <input type="checkbox" name="gift" value="Roupas tamanho 2 anos">
+                    <span class="checkbox-custom"></span>
+                    <span class="gift-icon">👕</span>
+                    <span class="gift-text">Roupas tamanho 2 anos</span>
+                  </label>
+
+                  <label class="gift-item-checkbox">
+                    <input type="checkbox" name="gift" value="Sapatos tamanho 20 ou 21">
+                    <span class="checkbox-custom"></span>
+                    <span class="gift-icon">👟</span>
+                    <span class="gift-text">Sapatos tamanho 20 ou 21</span>
+                  </label>
+                </div>
+
+                <!-- RSVP Board -->
+                <div class="rsvp-sub-board">
+                  <p class="rsvp-title">📌 CONFIRME SUA PRESENÇA ATÉ 10/09</p>
+                  <button id="openRsvpModalBtn" class="wooden-btn confirm-btn pulse-subtle">
+                    <span class="btn-icon">💬</span>
+                    <span>Confirmar Presença via WhatsApp</span>
+                  </button>
+                </div>
+
+              </div>
+            </article>
+
+          </div> <!-- End Carousel Track -->
+
+          <!-- Pagination Dots -->
+          <div id="paginationDots" class="pagination-dots-container">
+            <span class="page-dot active" data-index="0" title="Página 2"></span>
+            <span class="page-dot" data-index="1" title="Página 3"></span>
+            <span class="page-dot" data-index="2" title="Página 4"></span>
+          </div>
+
+          <!-- Bottom Footer Banner -->
+          <div class="bottom-wishing-banner">
+            <span class="heart-icon">❤️</span>
+            <span class="wishing-text">ESPERAMOS POR VOCÊ!</span>
+            <span class="leaf-icon">🌿</span>
+          </div>
+
+        </section> <!-- End Carousel View -->
+
+      </div> <!-- End Craft Paper Texture -->
+    </div> <!-- End Gingham Frame -->
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: CONFIRMAÇÃO DE PRESENÇA (RSVP)      -->
+  <!-- ========================================== -->
+  <div id="rsvpModal" class="modal-overlay hidden" aria-hidden="true" role="dialog">
+    <div class="modal-card wooden-board">
+      <button id="closeModalBtn" class="modal-close-btn" aria-label="Fechar modal">&times;</button>
+      
+      <div class="modal-header">
+        <h3>💌 Confirmar Presença</h3>
+        <p>Preencha os dados abaixo para enviar sua confirmação no WhatsApp da família do Samuel!</p>
+      </div>
+
+      <form id="rsvpForm" class="rsvp-form">
+        <div class="form-group">
+          <label for="guestName">Seu Nome / Família: *</label>
+          <input type="text" id="guestName" required placeholder="Ex: Tia Maria e Família">
+        </div>
+
+        <div class="form-group">
+          <label for="attendingCount">Quantas pessoas irão? *</label>
+          <select id="attendingCount" required>
+            <option value="1 pessoa">1 pessoa</option>
+            <option value="2 pessoas" selected>2 pessoas</option>
+            <option value="3 pessoas">3 pessoas</option>
+            <option value="4 pessoas">4 pessoas</option>
+            <option value="5 ou mais pessoas">5 ou mais pessoas</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Presente escolhido (opcional):</label>
+          <div id="selectedGiftsPreview" class="gifts-preview-box">
+            Nenhum item selecionado (você pode marcar na Página 4)
+          </div>
+        </div>
+
+        <button type="submit" class="wooden-btn submit-whatsapp-btn">
+          <span class="wa-icon">📱</span> Enviar no WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Paper Confetti Canvas Layer -->
+  <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>

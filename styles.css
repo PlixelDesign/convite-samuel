@@ -1,0 +1,900 @@
+/* ==========================================================================
+   CONVITE INTERATIVO FAZENDINHA DO SAMUEL 1 ANINHO - STYLESHEET
+   Max-Height 650px, Enlarged Title Sign, Infinite Carousel & WhatsApp Button Fix
+   ========================================================================== */
+
+:root {
+  /* Gingham & Craft Palette */
+  --gingham-green-dark: #5B8B46;
+  --gingham-green-light: #8BB874;
+  --gingham-cream: #F5FAF0;
+  
+  --bg-craft-paper: #F8F2E6;
+  --bg-craft-darker: #EADBCE;
+  
+  --wood-light: #E4BC87;
+  --wood-medium: #BD8B4E;
+  --wood-dark: #845524;
+  --wood-darker: #4E2E0D;
+  --wood-border: #3A2007;
+
+  --barn-red: #C53D2A;
+  --grass-green: #6DA037;
+  --sun-yellow: #FFD15C;
+  --heart-red: #E63946;
+
+  /* Fonts */
+  --font-main: 'Fredoka', sans-serif;
+  --font-heading: 'Sniglet', cursive;
+  --font-handwritten: 'Patrick Hand', cursive;
+
+  /* 3D Paper Cut Shadows */
+  --paper-shadow-sm: 0 3px 6px rgba(58, 32, 7, 0.18), 0 6px 12px rgba(0,0,0,0.1);
+  --paper-shadow-md: 0 6px 14px rgba(58, 32, 7, 0.25), 0 12px 24px rgba(0,0,0,0.15);
+  --paper-shadow-lg: 0 10px 25px rgba(58, 32, 7, 0.3), 0 20px 40px rgba(0,0,0,0.2);
+  --wood-bevel-shadow: inset 0 2px 0 rgba(255,255,255,0.4), 0 6px 0 var(--wood-darker), 0 12px 20px rgba(0,0,0,0.35);
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 15px;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: #1E2B1A;
+  background-image: 
+    radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--wood-darker);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 6px;
+  overflow-x: hidden;
+/* Discrete Music Badge Button (Top Right) */
+.music-badge-btn {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 100;
+  background: var(--wood-light);
+  border: 2px solid var(--wood-border);
+  border-radius: 18px;
+  padding: 4px 10px;
+  color: var(--wood-darker);
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--wood-darker);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.music-badge-btn:hover {
+  background: #FFF;
+}
+
+/* Mobile Device Container Wrapper (Formato Celular - Max-Height 650px) */
+.diorama-wrapper.mobile-device-frame {
+  width: 100%;
+  max-width: 415px;
+  max-height: 650px;
+  margin: 0 auto;
+}
+
+/* Green Gingham Pattern Craft Frame (Moldura Guingão Verde) */
+.gingham-frame {
+  background-color: var(--gingham-green-dark);
+  background-image: 
+    linear-gradient(90deg, rgba(255,255,255,0.35) 50%, transparent 50%),
+    linear-gradient(rgba(255,255,255,0.35) 50%, transparent 50%);
+  background-size: 24px 24px;
+  padding: 12px;
+  border-radius: 26px;
+  box-shadow: 
+    0 16px 36px rgba(0,0,0,0.65),
+    inset 0 0 10px rgba(0,0,0,0.25);
+  border: 4px dashed var(--gingham-cream);
+  position: relative;
+  max-height: 650px;
+}
+
+/* Craft Paper Texture Inner Container (Max-Height 650px) */
+.craft-paper-texture {
+  background-color: var(--bg-craft-paper);
+  background-image: 
+    radial-gradient(#E5D5C0 12%, transparent 13%),
+    radial-gradient(#E5D5C0 12%, transparent 13%);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+  border-radius: 18px;
+  padding: 12px 10px;
+  border: 2px solid #CFC0A8;
+  box-shadow: inset 0 0 20px rgba(132, 85, 36, 0.12);
+  overflow: hidden;
+  position: relative;
+  height: 620px;
+  max-height: 630px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* View Switching Animations */
+.diorama-card-page {
+  height: 100%;
+  width: 100%;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.active-view {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 1;
+  transform: scale(1) rotateY(0deg);
+}
+
+.hidden-view {
+  display: none !important;
+  opacity: 0;
+  transform: scale(0.9) rotateY(90deg);
+}
+
+/* ==========================================================================
+   3D DIORAMA PICTURE FRAMES (MOLDURAS EM DIORAMA 3D)
+   ========================================================================== */
+.diorama-picture-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--paper-shadow-md);
+  border: 3px solid var(--wood-light);
+  background: #FFF;
+  margin-bottom: 6px;
+}
+
+.diorama-img, .diorama-video {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  display: block;
+  filter: saturate(1.08) brightness(1.02);
+}
+
+.panel-frame .diorama-img, .panel-frame .diorama-video {
+  height: 140px;
+}
+
+.clouds-overlay {
+  position: absolute;
+  top: 8px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.cloud {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+}
+
+.cloud-1 { animation: floatCloud 6s ease-in-out infinite alternate; }
+.cloud-2 { animation: floatCloud 8s ease-in-out infinite alternate-reverse; }
+
+@keyframes floatCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(8px); }
+}
+
+/* ==========================================================================
+   PÁGINA 1: CAPA FECHADA (BLOCOS AMPLIADOS DE MADEIRA)
+   ========================================================================== */
+.hanging-sign-container {
+  position: relative;
+  z-index: 15;
+  margin-top: -50px;
+  text-align: center;
+}
+
+.hanging-rope {
+  position: absolute;
+  top: -26px;
+  width: 4px;
+  height: 32px;
+  background: repeating-linear-gradient(
+    45deg,
+    #D1B28A,
+    #D1B28A 5px,
+    #876035 5px,
+    #876035 10px
+  );
+  box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.rope-left { left: 35px; }
+.rope-right { right: 35px; }
+
+/* Wooden Sign Board (Ampliado a pedido do usuário) */
+.wooden-sign.main-title-sign {
+  background: linear-gradient(to bottom, #DFA96B, #B87E3E, #8C5521);
+  border: 4px solid var(--wood-border);
+  border-radius: 18px;
+  padding: 16px 26px; /* Ampliado */
+  box-shadow: var(--wood-bevel-shadow);
+  display: inline-block;
+  position: relative;
+  animation: gentleSway 5s ease-in-out infinite alternate;
+  width: 90%;
+  max-width: 340px;
+}
+
+@keyframes gentleSway {
+  0% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(1.5deg); }
+}
+
+.sign-stitch {
+  position: absolute;
+  inset: 5px;
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.badge-tag {
+  background: var(--gingham-green-dark);
+  color: #FFF;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 4px 16px;
+  border-radius: 12px;
+  display: inline-block;
+  box-shadow: 0 3px 0 #395B2A;
+  text-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+}
+
+.child-name {
+  font-family: var(--font-heading);
+  font-size: 3.6rem; /* Ampliado */
+  color: #FFF;
+  margin: 3px 0;
+  text-shadow: 3px 3px 0 var(--wood-darker), 0 0 12px rgba(0,0,0,0.4);
+  letter-spacing: 2px;
+  line-height: 1;
+}
+
+.age-banner {
+  background: var(--wood-light);
+  color: var(--wood-darker);
+  border: 2px solid var(--wood-border);
+  border-radius: 10px;
+  padding: 4px 20px;
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  box-shadow: 0 3px 0 var(--wood-darker);
+}
+
+.animals-frame {
+  margin-top: 8px;
+}
+
+.story-tag-board {
+  background: linear-gradient(to bottom, var(--wood-medium), var(--wood-dark));
+  color: #FFF;
+  border: 2px solid var(--wood-border);
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  display: inline-block;
+  box-shadow: 0 3px 0 var(--wood-darker);
+  margin-top: 6px;
+  text-align: center;
+}
+
+.heart-pulse {
+  display: inline-block;
+  animation: pulseHeart 1.5s infinite;
+}
+
+@keyframes pulseHeart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.cover-action-area {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.wooden-btn {
+  background: linear-gradient(to bottom, #F4D3A1, #DFA96B, #B87E3E);
+  border: 3px solid var(--wood-border);
+  border-radius: 22px;
+  padding: 10px 24px;
+  color: var(--wood-darker);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--wood-bevel-shadow);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+
+.wooden-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--wood-darker);
+}
+
+.pulse-animation {
+  animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+  100% { scale(1); }
+}
+
+/* ==========================================================================
+   CARROSSEL INFINITO (PÁGINAS 2, 3 E 4 DA FAZENDINHA)
+   ========================================================================== */
+.carousel-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.back-cover-btn {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.ui-instruction-tag {
+  background: #FFF;
+  border: 2px dashed var(--wood-medium);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  color: var(--wood-darker);
+  box-shadow: var(--paper-shadow-sm);
+}
+
+.carousel-container-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.nav-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  background: linear-gradient(to bottom, var(--wood-light), var(--wood-medium));
+  border: 3px solid var(--wood-border);
+  color: var(--wood-darker);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--wood-darker);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.prev-btn { left: -8px; }
+.next-btn { right: -8px; }
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  gap: 12px;
+  padding: 2px 2px 6px 2px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  flex: 1;
+  min-height: 0;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-panel {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  height: 100%;
+}
+
+.panel-card-inner {
+  background: #FDF9F3;
+  border: 3px solid var(--wood-medium);
+  border-radius: 18px;
+  padding: 10px 8px;
+  box-shadow: var(--paper-shadow-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.wood-header-tag {
+  background: linear-gradient(to bottom, #E8C89B, #D19D61);
+  border: 2px solid var(--wood-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  text-align: center;
+  margin-bottom: 8px;
+  box-shadow: 0 3px 0 var(--wood-darker);
+}
+
+.wood-header-tag h2 {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--wood-darker);
+  line-height: 1.25;
+}
+
+.highlight-age, .highlight-name {
+  color: var(--barn-red);
+  font-size: 1.25rem;
+}
+
+.message-card-paper {
+  background: #FFF;
+  border: 2px dashed #C8B29B;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: var(--font-handwritten);
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: #4A3A28;
+  text-align: center;
+  box-shadow: var(--paper-shadow-sm);
+  margin-top: 4px;
+}
+
+.story-highlight {
+  color: var(--barn-red);
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+.panel-action {
+  text-align: center;
+  margin-top: 8px;
+}
+
+.small-wooden-btn {
+  background: var(--wood-light);
+  border: 2px solid var(--wood-border);
+  border-radius: 14px;
+  padding: 6px 14px;
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  color: var(--wood-darker);
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--wood-darker);
+}
+
+/* Info Cards (Página 3) */
+.info-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.info-card-item {
+  background: #FFF;
+  border: 2px solid #E2D4C3;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  box-shadow: var(--paper-shadow-sm);
+}
+
+.info-icon {
+  font-size: 1.5rem;
+  background: var(--bg-craft-paper);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--wood-light);
+  flex-shrink: 0;
+}
+
+.info-content { flex: 1; }
+
+.info-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #8C7560;
+  display: block;
+}
+
+.info-value {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--wood-darker);
+}
+
+.action-link-btn {
+  background: none;
+  border: none;
+  color: var(--gingham-green-dark);
+  font-family: var(--font-main);
+  font-weight: bold;
+  font-size: 0.78rem;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-top: 2px;
+  padding: 0;
+  display: block;
+}
+
+.countdown-widget {
+  background: var(--bg-craft-paper);
+  border: 1px dashed var(--wood-medium);
+  border-radius: 6px;
+  padding: 4px;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.countdown-title {
+  font-size: 0.6rem;
+  font-weight: bold;
+  color: var(--wood-dark);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.countdown-timer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-heading);
+}
+
+.time-block {
+  background: var(--wood-darker);
+  color: #FFF;
+  border-radius: 5px;
+  padding: 2px 5px;
+  min-width: 28px;
+  text-align: center;
+}
+
+.time-block span { font-size: 0.88rem; display: block; line-height: 1; }
+.time-block small { font-size: 0.5rem; opacity: 0.8; display: block; }
+.time-separator { font-weight: bold; color: var(--wood-darker); font-size: 0.8rem; }
+
+.info-address {
+  font-style: normal;
+  font-size: 0.78rem;
+  color: #555;
+  margin: 2px 0 6px 0;
+  line-height: 1.25;
+}
+
+.location-buttons-group {
+  display: flex;
+  gap: 6px;
+}
+
+.map-btn {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 0.72rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #FFF;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+}
+
+.gmaps-btn { background: #4285F4; }
+.waze-btn { background: #33CCFF; color: #000; }
+
+/* Checklist (Página 4) */
+.gift-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.gift-item-checkbox {
+  background: #FFF;
+  border: 2px solid #E2D4C3;
+  border-radius: 8px;
+  padding: 7px 9px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--paper-shadow-sm);
+}
+
+.gift-item-checkbox input[type="checkbox"] { display: none; }
+
+.checkbox-custom {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--wood-medium);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFF;
+  flex-shrink: 0;
+}
+
+.gift-item-checkbox input[type="checkbox"]:checked + .checkbox-custom {
+  background: var(--grass-green);
+  border-color: var(--wood-darker);
+}
+
+.gift-item-checkbox input[type="checkbox"]:checked + .checkbox-custom::after {
+  content: '✓';
+  color: #FFF;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.gift-icon { font-size: 1.2rem; }
+.gift-text { font-size: 0.82rem; font-weight: 600; color: var(--wood-darker); }
+
+.rsvp-sub-board {
+  background: #FFF;
+  border: 2px dashed var(--wood-medium);
+  border-radius: 12px;
+  padding: 8px;
+  text-align: center;
+  margin-top: 8px;
+  box-shadow: var(--paper-shadow-sm);
+}
+
+.rsvp-title {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  color: var(--barn-red);
+  margin-bottom: 4px;
+}
+
+/* Button Fix: Fonte mais fina e legível, alinhamento perfeito */
+.confirm-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-main); /* Fredoka limpa */
+  font-weight: 600; /* Mais fina e nítida */
+  font-size: 0.95rem;
+  letter-spacing: 0.2px;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: none;
+  padding: 10px 14px;
+  background: linear-gradient(to bottom, #7BB043, #588B27);
+  color: #FFF;
+  border-color: var(--wood-border);
+  box-shadow: 0 3px 0 #3A5F19;
+}
+
+/* Pagination Dots */
+.pagination-dots-container {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.page-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--wood-light);
+  border: 2px solid var(--wood-border);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.page-dot.active {
+  background: var(--wood-darker);
+  transform: scale(1.25);
+}
+
+.bottom-wishing-banner {
+  background: linear-gradient(to bottom, var(--wood-light), var(--wood-medium));
+  border: 2px solid var(--wood-border);
+  border-radius: 18px;
+  padding: 5px 12px;
+  text-align: center;
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--wood-darker);
+  box-shadow: 0 3px 0 var(--wood-darker);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* RSVP Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 380px;
+  position: relative;
+  background: #FDF9F3;
+  border: 3px solid var(--wood-medium);
+  border-radius: 18px;
+  padding: 16px 14px;
+  box-shadow: var(--paper-shadow-lg);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--wood-light);
+  border: 2px solid var(--wood-border);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--wood-darker);
+}
+
+.modal-header p {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 3px;
+  margin-bottom: 12px;
+}
+
+.rsvp-form .form-group { margin-bottom: 10px; }
+.rsvp-form label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--wood-darker);
+  margin-bottom: 3px;
+}
+
+.rsvp-form input, .rsvp-form select {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid var(--wood-medium);
+  border-radius: 8px;
+  font-family: var(--font-main);
+  font-size: 0.9rem;
+}
+
+.gifts-preview-box {
+  background: var(--bg-craft-paper);
+  border: 1px dashed var(--wood-medium);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  color: #555;
+  min-height: 32px;
+}
+
+.submit-whatsapp-btn {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+  background: #25D366;
+  color: #FFF;
+  border-color: #128C7E;
+  box-shadow: 0 3px 0 #075E54;
+}
+
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 300;
+}
+
+/* Mobile Device Optimization (Max-Height 650px) */
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+    align-items: center;
+  }
+  .diorama-wrapper.mobile-device-frame {
+    max-width: 100%;
+    width: 100%;
+    max-height: 650px;
+  }
+  .gingham-frame {
+    border-radius: 0;
+    border-width: 3px;
+    padding: 6px;
+    max-height: 650px;
+    display: flex;
+    flex-direction: column;
+  }
+  .craft-paper-texture {
+    border-radius: 12px;
+    height: 630px;
+    max-height: 630px;
+    padding: 8px 6px;
+  }
+  .child-name {
+    font-size: 3.2rem;
+  }
+  .diorama-img, .diorama-video {
+    height: 145px;
+  }
+  .panel-frame .diorama-img {
+    height: 130px;
+  }
+}
